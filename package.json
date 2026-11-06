@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:design": "node scripts/check-design.mjs",
+    "capture:design": "node scripts/capture-design.mjs",
+    "check:intro": "node scripts/check-intro.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.42.0",

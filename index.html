@@ -1,56 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Srujan Yamali</title>
-    <meta name="description" content="Srujan Yamali studies computer science at UC Berkeley and has built software at Sentient OS, Visa and Mercor and research tools in computer vision and genomics at the University of Delaware, Cornell and the Children&#39;s Hospital of Philadelphia." />
+    <meta name="description" content="Srujan Yamali studies computer science at UC Berkeley and works on inference and security at Sentient OS, with software and research experience at Visa, Mercor, Cornell and the Children&#39;s Hospital of Philadelphia." />
     <link rel="canonical" href="https://www.srujanyamali.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Srujan Yamali" />
     <meta property="og:url" content="https://www.srujanyamali.com/" />
-    <meta property="og:description" content="Srujan Yamali studies computer science at UC Berkeley and has built software at Sentient OS, Visa and Mercor and research tools in computer vision and genomics at the University of Delaware, Cornell and the Children&#39;s Hospital of Philadelphia." />
-    <meta name="theme-color" content="#f4f3f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)" />
-    <!-- Theme before first paint: a choice made with the switch in the header
-         is kept, otherwise it follows the visitor's clock, light from 7am to
-         7pm. src/theme.js applies the same rule after load. -->
+    <meta property="og:description" content="Srujan Yamali studies computer science at UC Berkeley and works on inference and security at Sentient OS, with software and research experience at Visa, Mercor, Cornell and the Children&#39;s Hospital of Philadelphia." />
+    <meta name="theme-color" content="#0e0e0d" />
     <script>
       (function () {
         var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
+        try { t = localStorage.getItem("theme"); } catch (e) { t = null; }
+        if (t !== "light" && t !== "dark" && t !== "auto") t = document.documentElement.dataset.defaultTheme;
         if (t !== "light" && t !== "dark") {
-          var h = new Date().getHours();
-          t = h >= 7 && h < 19 ? "light" : "dark";
+          var h = new Date().getHours(); t = h >= 7 && h < 19 ? "light" : "dark";
         }
-        var r = document.documentElement;
-        r.setAttribute("data-theme", t);
-        r.style.colorScheme = t;
-        var m = document.querySelectorAll('meta[name="theme-color"]');
-        for (var i = 0; i < m.length; i++) {
-          m[i].setAttribute("content", t === "dark" ? "#0e0e0d" : "#f4f3f0");
-        }
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
       })();
     </script>
     <script type="module" src="/src/theme.js"></script>
     <script type="module" src="/src/track.js"></script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="/src/site.css" />
-    <link rel="stylesheet" href="/src/home.css" />
-    <!-- The load-in's first paint. While html.intro is set the page is laid
-         out but invisible: opacity, never display, because the dots land on
-         the real glyph boxes and those only exist in a laid-out page. Scroll
-         is locked only once src/intro.js is actually running (intro-live), so
-         a script that never arrives cannot trap anyone; for the same case the
-         page fades itself in at 4s, and intro-live cancels that. The gutter
-         stays reserved so locking scroll never reflows the text under the
-         dots. These live here, not in intro.css, because they must apply
-         before anything else has loaded. So does the overlay's geometry:
-         WebKit runs the module without waiting for stylesheets, and an
-         overlay measured before its CSS arrives is a 300x150 inline canvas,
-         which is what every iPhone would then stretch the dots across. -->
+    <link rel="stylesheet" href="/src/manuscript.css" />
     <style>
       html.intro {
         scrollbar-gutter: stable;
@@ -89,56 +66,59 @@
       (function () {
         try {
           var q = new URLSearchParams(location.search);
-          if (q.has("nointro")) return;
-          if (!q.has("intro")) {
-            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            // Arriving from another page of this site, or coming back to it,
-            // is not an arrival. Only a fresh visit or a reload plays it.
-            var nav = performance.getEntriesByType("navigation")[0];
-            if (nav && nav.type === "back_forward") return;
-            if (nav && nav.type !== "reload" && document.referrer) {
-              try {
-                if (new URL(document.referrer).origin === location.origin) return;
-              } catch (e) {}
-            }
-          }
+          if (q.has("nointro") || !q.has("intro")) return;
           document.documentElement.classList.add("intro");
           // Start on the dots now rather than when the module gets round to
           // it; intro.js picks this promise up. It never rejects.
           window.__introDots = fetch("/stipple_data.json")
             .then(function (r) { return r.ok ? r.json() : null; })
             .catch(function () { return null; });
-        } catch (e) {}
+        } catch (e) { document.documentElement.classList.remove("intro"); }
       })();
     </script>
     <script type="module" src="/src/intro.js"></script>
     <script type="module" src="/src/arena.js"></script>
     <script type="module" src="/src/coasts.js"></script>
+    <script type="module" src="/src/manuscript.js"></script>
   </head>
-  <body class="portfolio">
-    <main class="home portfolio-home">
-      <header class="masthead">
-        <div class="identity">
-          <h1>Srujan Yamali</h1>
-          <p>Software &amp; research</p>
-        </div>
-        <nav class="contact-links" aria-label="Contact and profiles">
-          <a href="mailto:srujanyamali@berkeley.edu">Email</a>
-          <a href="https://github.com/srujyama" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/srujanyamali" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="resume-link" href="/Srujan_Yamali_Resume_October_2026.pdf">Résumé <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
-        </nav>
-      </header>
+  <body class="manuscript-page document-home">
+    <div class="page-atmosphere" aria-hidden="true"><div class="atmosphere-plane"></div><div class="atmosphere-shadow"></div></div>
+    <a class="skip-link" href="#about">Skip to document</a>
+    <main class="manuscript" id="top">
+      <header class="file-bar"><a class="file-name" href="/">readme.md</a><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true" title="Follows your clock">auto</button><button type="button" data-theme-set="light" aria-pressed="false">light</button><button type="button" data-theme-set="dark" aria-pressed="false">dark</button></div></header>
+      <div class="document-navigation"><nav class="section-map" aria-label="On this page">
+            <a href="#about" data-space-target="about" aria-current="location">about</a><a href="#experience" data-space-target="experience">experience</a><a href="#research" data-space-target="research">research</a><a href="#ventures" data-space-target="ventures">projects</a><a href="#open-source" data-space-target="open-source">source</a><a href="#contact" data-space-target="contact">contact</a>
+          </nav></div>
+      <article class="markdown-document">
+        <div class="document-opening">
+      <div class="document-intro">
+        <h1 class="document-title">Srujan Yamali</h1>
+        <p class="quote">Computer science, UC Berkeley</p>
+        <nav class="contact-links" aria-label="Contact and profiles"><a href="mailto:srujanyamali@berkeley.edu">email</a><a href="https://github.com/srujyama" target="_blank" rel="noopener">github</a><a href="https://linkedin.com/in/srujanyamali" target="_blank" rel="noopener">linkedin</a><a class="resume-link" href="/Srujan_Yamali_Resume_October_2026.pdf">résumé.pdf</a></nav>
+        <figure class="text-study" role="img" aria-label="An abstract study of light drawn with text. It responds to reading and pointer movement."><pre class="text-study-art" aria-hidden="true">       ......&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+  ..,,,:::::::,,,,...&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+ ,:;;;;;+++=======+;:,,..&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+         ...,,,:;+=***=+;:,..&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+                 ..,:;+=***+;:,..&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+     ..,,,,,...       .,,;+=**=+;:,..&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+ ,,,,,,,,,:::;;;;::,..    .,,;+***=+;:,...&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+               ..,:;;;;:,.    .,:;+***=+;:,,,.....&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+                     .,:;;;:,.    .,,;+=***==+;;::,,,,,,,,.&#32;
+                         .,:;+;:,.     .,,:;;+++=+++++;;:,.&#32;
+                             .,:;;;:,.       .........&#32;&#32;&#32;&#32;&#32;&#32;
+                                 .,:;;;:,,.&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+                                     .,::;;;;:,,,..........&#32;
+                                          ..,,,::::::,,,.&#32;&#32;&#32;
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;</pre></figure>
+      </div>
 
-      <section class="introduction" id="about" aria-label="About Srujan">
-        <p class="intro-statement">I study computer science at UC Berkeley and build
-          software, most recently the Windows port of Sentient OS, LLM tooling at
-          Visa, and evaluation infrastructure at Mercor.</p>
-        <p class="intro-history">Before that, I built research tools in computer vision
-          and genomics at the University of Delaware, Cornell, and the Children's
-          Hospital of Philadelphia.</p>
-      </section>
-
+        <section class="md-section" id="about" tabindex="-1" data-space="about" aria-labelledby="about-title">
+          <header class="section-heading"><h2 id="about-title">About</h2></header>
+          <div class="section-content">
+          <p>I study computer science at UC Berkeley. I work on inference and security at Sentient OS, and previously built LLM tooling at Visa and evaluation infrastructure at Mercor.</p>
+          <p>Before that, I built research tools in computer vision and genomics at the University of Delaware, Cornell, and the Children's Hospital of Philadelphia.</p>
+          <details class="coast-study study"><summary>Between two coasts</summary>
       <figure class="coasts" aria-labelledby="coast-caption">
         <div class="coast-stage" aria-label="Text sculpture of Sather Tower. Drag or use the left and right arrow keys to rotate." role="group" tabindex="0">
           <pre class="coast-art" aria-hidden="true">
@@ -176,30 +156,33 @@
         </div>
         <figcaption id="coast-caption"><span class="coast-place">Sather Tower · Berkeley, CA</span></figcaption>
       </figure>
+          </details>
+                  </div>
+        </section>
 
-      <div class="work-grid">
-        <section class="experience-section" aria-labelledby="experience">
-          <h2 id="experience">Experience</h2>
-          <dl class="experience-list">
-            <dt>2026</dt><dd><b>Sentient OS <span>(YC F26)</span></b><span>Software Development Intern</span></dd>
+        </div>
+
+        <section class="md-section" id="experience" data-space="experience" aria-labelledby="experience-title">
+          <header class="section-heading"><p class="rule" aria-hidden="true">---</p><h2 id="experience-title">Experience</h2></header>
+          <div class="section-content">
+          <dl class="rows experience-list">
+            <dt>2026</dt><dd><b>Sentient OS <span>(YC F26)</span></b><span>Software Development Intern, inference and security</span></dd>
             <dt>2026</dt><dd><b>Visa</b><span>Software Engineer Intern</span></dd>
             <dt>2025–26</dt><dd><b>Mercor</b><span>Software Engineer</span></dd>
             <dt>2024–25</dt><dd><b>Children's Hospital of Philadelphia</b><span>Data Science Intern</span></dd>
             <dt>2023–24</dt><dd><b>Cornell University</b><span>Machine Learning Engineer Intern</span></dd>
             <dt>2023</dt><dd><b>University of Delaware</b><span>Software Development Intern</span></dd>
           </dl>
+                  </div>
         </section>
 
-        <section class="research-section" aria-labelledby="research">
-          <h2 id="research">Research</h2>
-          <p>I wrote computer vision for a <em>Drosophila</em> courtship assay in the
-            Shao lab at the University of Delaware, and worked on bacterial
-            recombination at the Children's Hospital of Philadelphia.</p>
-          <ul class="project-list">
-            <li><a href="/research/drosophila">Measuring behaviour in <em>Drosophila</em><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              <span class="project-note">IBANGS &amp; HHMI Janelia, 2024</span></li>
-            <li><a href="/research/redcarpet">Recombination in bacterial genomes<svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              <span class="project-note">ISSSI, Perth, 2024</span></li>
+        <section class="md-section" id="research" data-space="research" aria-labelledby="research-title">
+          <header class="section-heading"><p class="rule" aria-hidden="true">---</p><h2 id="research-title">Research</h2></header>
+          <div class="section-content">
+          <p>I wrote computer vision for a <em>Drosophila</em> courtship assay in the Shao lab at the University of Delaware, and worked on bacterial recombination at the Children's Hospital of Philadelphia.</p>
+          <ul class="research-links">
+            <li><a class="wiki" href="/research/drosophila">Measuring behaviour in <em>Drosophila</em></a><span class="note muted">IBANGS &amp; HHMI Janelia, 2024</span></li>
+            <li><a class="wiki" href="/research/redcarpet">Recombination in bacterial genomes</a><span class="note muted">ISSSI, Perth, 2024</span></li>
           </ul>
           <details class="research-demo">
             <summary>The fly assay, in motion <svg class="details-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
@@ -233,41 +216,43 @@
           </figcaption>
         </figure>
           </details>
+                  </div>
         </section>
 
-        <section class="ventures-section" aria-labelledby="ventures">
-          <h2 id="ventures">Projects</h2>
-          <ul class="project-list ventures-list">
-            <li><a href="https://sylor.us" target="_blank" rel="noopener">Sylor<svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
-              <span class="project-note">AI agents that stress-test decisions.</span></li>
-            <li><a href="https://tipsyy.vercel.app/" target="_blank" rel="noopener">Tipsy<svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
-              <span class="project-note">A drink tracker for iPhone.</span></li>
-            <li><a href="https://isokra.ai" target="_blank" rel="noopener">Isokra<svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
-              <span class="project-note">AI mock interviews for finance and consulting.</span></li>
+        <section class="md-section" id="ventures" data-space="ventures" aria-labelledby="work">
+          <header class="section-heading"><p class="rule" aria-hidden="true">---</p><h2 id="work">Projects</h2></header>
+          <div class="section-content">
+          <ul class="project-list">
+            <li><a class="md-external" href="https://github.com/Srujyama/AppSound" target="_blank" rel="noopener">App Sound</a><span class="md-destination">(Swift, Core Audio, C)</span><span class="note">A native macOS mixer for per-app volume and mute, with a C audio-processing layer.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/FlyFlirt" target="_blank" rel="noopener">FlyFlirt</a><span class="md-destination">(Python, OpenCV, PyQt6)</span><span class="note">Video tracking and candidate mating-event detection for fruit-fly behavioural experiments.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/mna-toolkit" target="_blank" rel="noopener">M&amp;A Toolkit</a><span class="md-destination">(Python, TypeScript)</span><span class="note">Company documents to normalized financials and deal materials, with Word, Excel and PDF outputs.</span></li>
+            <li><strong class="project-name">Stryda Bio Data Refinery</strong><span class="md-destination">(prototype, synthetic data)</span><span class="note">A pipeline for turning protein-biophysics measurements into traceable, ML-ready datasets.</span></li>
           </ul>
+                  </div>
         </section>
 
-        <section class="source-section" aria-labelledby="open-source">
-          <h2 id="open-source">Open source</h2>
+        <section class="md-section" id="open-source" data-space="open-source" aria-labelledby="source-title">
+          <header class="section-heading"><p class="rule" aria-hidden="true">---</p><h2 id="source-title">More code</h2></header>
+          <div class="section-content">
           <ul class="source-list">
-            <li><a href="https://github.com/Srujyama/FlyFlirt" target="_blank" rel="noopener">FlyFlirt</a></li>
-            <li><a href="https://github.com/microbialARC/Redcarpet" target="_blank" rel="noopener">RedCarpet</a></li>
-            <li><a href="https://github.com/Srujyama/mna-toolkit" target="_blank" rel="noopener">M&amp;A Toolkit</a></li>
-            <li><a href="https://github.com/Srujyama/Stryier" target="_blank" rel="noopener">Stryier</a></li>
-            <li><a href="https://github.com/Srujyama/Fintech-Tipping" target="_blank" rel="noopener">Tap to Tip</a></li>
+            <li><a class="md-external" href="https://github.com/microbialARC/Redcarpet" target="_blank" rel="noopener">Redcarpet</a><span class="note">Recombination analysis from protein matches, similarity matrices and changepoints.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/Stryier" target="_blank" rel="noopener">Stryier</a><span class="note">Policy checks, approval flows and signed receipts for agent actions.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/truthful-ovo" target="_blank" rel="noopener">Truthful OVO</a><span class="note">A vendor-credit assurance prototype with replayable history and synthetic scenarios.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/sylor" target="_blank" rel="noopener">Sylor</a><span class="note">Seeded simulations and what-if scenario exploration.</span></li>
+            <li><a class="md-external" href="https://github.com/Srujyama/mlb-moneyline-model" target="_blank" rel="noopener">MLB moneyline study</a><span class="note">A modelling study with an explicit analysis plan and a documented negative result.</span></li>
           </ul>
-          <a class="github-more" href="https://github.com/srujyama" target="_blank" rel="noopener">More on GitHub<svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+                  </div>
         </section>
-      </div>
 
-      <footer class="site-footer">
-        <a href="mailto:srujanyamali@berkeley.edu">srujanyamali@berkeley.edu</a>
-        <p class="theme" role="group" aria-label="Colour theme">
-          <button type="button" data-theme-set="auto" aria-pressed="true" title="Follows your clock: light from 7am to 7pm, dark otherwise">Auto</button>
-          <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-        </p>
-      </footer>
+        <section class="md-section contact-section" id="contact" data-space="contact" aria-labelledby="contact-title">
+          <header class="section-heading"><p class="rule" aria-hidden="true">---</p><h2 id="contact-title">Contact</h2></header>
+          <div class="section-content">
+          <p><a class="md-external" href="mailto:srujanyamali@berkeley.edu">srujanyamali@berkeley.edu</a></p>
+          <p class="tags">#berkeley #software #research #drosophila #genomics</p>
+                  </div>
+        </section>
+        <footer class="document-footer"><a href="/?intro">Play Cal introduction</a><a href="#top">Back to top</a></footer>
+      </article>
     </main>
   </body>
 </html>

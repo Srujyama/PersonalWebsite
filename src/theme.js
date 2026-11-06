@@ -2,7 +2,7 @@
 //
 // "Auto" is light from 7am to 7pm local time and dark the rest of the day.
 // The switch in the header can pin either one, and a pinned choice is kept
-// in localStorage; choosing auto again forgets it. The first paint is decided
+// in localStorage. Public atmospheric pages default dark; Auto stays explicit. The first paint is decided
 // by the small inline script in every page's <head> (same rule, same key), so
 // this module only wires the switch and flips the page when the clock crosses
 // 7am or 7pm while it is open.
@@ -22,13 +22,14 @@ const byClock = (d = new Date()) => {
 function stored() {
   try {
     const t = localStorage.getItem(KEY);
-    return t === "light" || t === "dark" ? t : null;
+    return t === "light" || t === "dark" || t === "auto" ? t : null;
   } catch {
     return null;
   }
 }
 
-let mode = stored() || "auto";
+const defaultMode = root.dataset.defaultTheme || "auto";
+let mode = stored() || defaultMode;
 const resolve = () => (mode === "auto" ? byClock() : mode);
 
 function apply() {
@@ -71,7 +72,7 @@ function sync() {
 function set(next) {
   mode = next;
   try {
-    if (mode === "auto") localStorage.removeItem(KEY);
+    if (mode === "auto" && !root.dataset.defaultTheme) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, mode);
   } catch {
     /* storage blocked: the choice lasts until the page is left */
@@ -96,7 +97,7 @@ document.addEventListener("visibilitychange", () => {
 // A choice made in another tab applies here too.
 window.addEventListener("storage", (e) => {
   if (e.key !== KEY && e.key !== null) return;
-  mode = stored() || "auto";
+  mode = stored() || defaultMode;
   apply();
   sync();
   scheduleFlip();

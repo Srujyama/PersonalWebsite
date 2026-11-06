@@ -1,81 +1,111 @@
-# Thinkpad — Personalweb: centered coastal text studies and Srujan's own identity
+# Thinkpad — Living Markdown portfolio
 <!-- pad:v1 -->
-
-<!-- Edit this file by hand freely. `pad` reads and writes it; it never reformats
-     prose sections. Task lines must keep the `- [ ] T1 · title` shape. -->
 
 ## Goal
 
-October 2026: refine the approved restrained portfolio into Srujan's own composition. Center the Delaware/Berkeley ASCII sculpture, make better use of the viewport, introduce readable typographic hierarchy and ordinary links instead of the inherited markdown shell, and integrate the fly simulation with its research. Keep the paper/ink palette, JetBrains Mono, the Cal stipple intro and its text handoff, current resume, factual content, and static Vite architecture. The September decisions below are historical; the current request supersedes their Pierre-specific layout and syntax.
+Recompose the entire personal portfolio around the supplied image's atmosphere: deep charcoal, broad shadow, controlled silver light, intentional negative space and abstract spatial rhythm. The latest user rejects the left text layout too and explicitly says a 3D object is unnecessary. Preserve the personal .md grammar, all factual copy/content and complete journeys, but replace the text-plus-sculpture split with a unified atmospheric document. Local delivery; no publication requested. Prior goals and evidence are preserved in .impeccable/history/portfolio-before-atmospheric-document.md.
 
 ## Constraints
 
-- Copy is in Srujan's voice: long flowing declaratives, claim then mechanism, no em dashes as punchline separators, never Moreover/Furthermore/Additionally. Reuse his existing sentences from src/data.js where possible; do not invent facts.
-- Italic is reserved for species names (Drosophila, Staphylococcus aureus, S. aureus) and venue titles. Headings are roman.
-- No framework or new runtime dependencies. Content must remain readable without JavaScript; the text sculptures, intro, theme controls and research simulation are progressive enhancements.
-- Keep every PDF in public/ (old résumé links may be circulating). Never touch public/situationalawareness.pdf (user's untracked file).
-- Never hardcode /Users/... paths in project files.
+- Keep Srujan's original factual writing. Do not invent claims or dates.
+- Keep every public PDF and all legacy redirect anchors. Do not touch public/situationalawareness.pdf.
+- Use progressive enhancements; all content and navigation must work without JavaScript.
+- Keep admin/API behavior and the legacy shared stylesheet isolated from public design changes.
+- Respect reduced motion and keyboard access.
+- Latest request RESTORES the Markdown visual identity and rejects the generic portfolio/isolated object interpretation. Historical goals, decisions and completed work are preserved in .impeccable/history/portfolio-before-architecture.md; their vanished temporary checks are historical evidence, not current validation.
 
 ## Decisions
-- 2026-09-22 · Static Vite MPA, no React: index.html, research/drosophila.html, research/redcarpet.html, 404.html — because pierre.computer is literally static HTML; content in the HTML survives no-JS, is readable in view-source, and drops ~300KB of JS
-- 2026-09-22 · Remove the 3D world (/explore), terrain, wash transition, custom cursor, sidebar, nav, theme toggle — because user asked to simplify a lot like pierre and named only the loading screen as a keeper; git history keeps them
-- 2026-09-22 · Intro handoff lands the dots on the rasterised glyphs of the visible page text, then the text fades in under them — because the terrain it used to land on is gone; landing on the words keeps the invariant that the intro's last frame is the page's first
-- 2026-09-22 · Intro plays on / for fresh arrivals and reloads, not on in-site navigations or back/forward; ?intro forces, ?nointro skips, reduced-motion skips — because in an MPA every click back to home is a full load; replaying 7s each time would be a toll
-- 2026-09-22 · Warm paper tones kept (#f4f3f0 / #0e0e0d, ink #121211 / #f2f1ed); selection is Berkeley gold #FDB515 — because his identity and the tuned stipple ink; gold selection is the one hidden accent, like pierre's yellow
-- 2026-09-22 · Dates follow the linked June 2026 résumé (Visa Jan–May 2026, Mercor Aug 2025–Jan 2026), not the old data.js — because data.js was a year early on both; a recruiter compares the page to the PDF it links
-- 2026-09-22 · Publications fold into the Research entries on home; full citations live on the article pages — because pierre's home is an index of links; the three presentations stay counted and cited
-- 2026-10-18 · Center the sculpture within a bounded portfolio column; remove home-page markdown decoration; group the fly simulation with Research. — because The user finds the side animation forced and wants more personal identity and better use of space, while keeping the restrained design and Cal intro.
+
+- 2026-11-06 · User requests native text art, a window-relative skip link, Sentient inference/security wording with no Windows-port copy, and evidence-based GitHub/Drive work curation. Preserve approved atmosphere. Public implementation proof drives links; Stryda bio work is a synthetic-data prototype and has no invented public CTA. No private Drive files or business details enter the public build.
+
+- 2026-11-03 · User approves the atmospheric v5 page ("good") and asks to update the Cal transition text. Keep the approved composition; align the particle handoff with current visible DOM text, tracking and theme colours. Closed disclosure contents must not become ghost text.
+
+- 2026-11-02 · Latest correction supersedes the dedicated 3D scene and former accepted text layout. User asks for the vibe throughout, not a literal object. Use a wide asymmetric Markdown folio, more readable type, a shared grid with varied section composition, page-scale cropped tonal planes and one restrained moving light boundary. Keep native content/links/studies/theme controls and explicit Cal replay. No sculptures, copied arches, wallpaper, fake editor UI or generic cards.
+- 2026-11-02 · Acceptance: rendered desktop/mobile/light/dark whole-page cohesion; meaningful section layout/negative space; no home WebGL dependency or empty art column; native reading/nav and atmospheric input response; reduced motion static; full original content/articles/documents/studies/admin preserved. Independent review must cover latest atmosphere-first correction, not v4 approval.
 
 
-## Open questions
+- 2026-11-02 · Latest refinement: the user accepts the .md direction but finds the right-side art awkward and explicitly requests substantial sustained improvement. Keep the document intact; materially improve art composition, silhouette, surface quality, camera/framing, light and section-motion continuity. Old visual-review acceptance does not overrule this feedback.
 
-- [ ] Visa dates in data.js end May 2026 but the old landing copy said "I build LLM tooling at Visa" (present). New copy is tense-neutral; flag to user.
+- 2026-11-02 · Latest user direction: restore the .md style and integrate a dynamic, very unique abstract environment. Earlier generic hero/cards and isolated monolith were rejected; full earlier plan is preserved in .impeccable/history/portfolio-before-living-markdown.md.
+- 2026-11-02 · Use the f834b43 personalized Markdown grammar and current factual content. JetBrains Mono, # headings, **organization names**, [[wikilinks]], --- rules, native disclosures and Auto/Light/Dark.
+- 2026-11-02 · Original space extends the bracket grammar of the document. Latest refinement replaces literal font-logo prototypes with three persistent custom bracket apertures; clear span, shallow fan and local light follow reading and focused links. Continuous authored motion has a pause control; reduced motion is static; desktop spatial margin and mobile opaque sticky margin keep type clear.
+- 2026-11-02 · The reference image is atmosphere only. No supplied pixels, copied tunnel, generic giant hero, cards or fake editor chrome. Cal intro remains an explicit replay link; all existing factual destinations and studies preserved.
+
+## Requirement to evidence
+
+- Spatial craft refinement → a balanced composed field rather than arbitrarily cropped extruded logos; smooth curves/bevels and controlled silver light; consistent scale/visual center across every reading state; no intersections/popping/offscreen travel during section transitions. Inspect motion filmstrips and the actual desktop/mobile/light/dark states, then obtain fresh independent review against latest criticism.
+
+- Restored identity → Mono computedfont, compact type, visible #/##, **bold**, [[wikilinks]], --- rules, external link syntax; no bighero/cards.
+- Integrated distinctive motion → current-section scroll transforms original bracket-inspired architecture; pointer and keyboard focus visibly affect it; continuous authored motion, coherent transitions, mobile scene never overlays text.
+- Theme/reading → original Auto/Light/Dark choices, theme-aware scene, readable articles, no-JS and WebGL fallback, reduced motion static yet complete.
+
+- Originality and atmosphere: no supplied pixels or copied arch tunnel, original bracket-inspired architectural field integrated with the document → desktop/mobile hero, full-page, article and 404 captures; fresh independent finish review.
+- Content and navigation preservation → scripts/check-design.mjs validates content counts, source citations, article images, anchors and local destinations.
+- Responsive/reduced motion/no-JS → browser check at 320/390/560/768/960/1280/1440/1920, reduced-motion emulation and JS-disabled home/articles.
+- Existing interactions → Cal completes and skips; coastal selection, pause/play and keyboard rotation; fly simulation advances; camera responds to pointer.
+- Production packaging → npm run build; original Vite entry points and API files preserved.
+- Finish → independent technical/design review repaired, current DESIGN.md and sidecar, build, browser acceptance and pad finish.
+
+## Latest requirement to evidence
+
+- Native text art → 60×16 plain-ASCII field in opening negative space; actual input response, static reduced motion/no-JS baseline, frozen through Cal sampling, desktop/phone captures.
+- Window-relative skip → focused control fully in viewport at320/390/1440/1920, hidden otherwise, native keyboard activation focuses About; dedicated desktop/phone screenshots.
+- Sentient scope → direct current-user authority: inference and security in present tense, no Windows-port copy in served HTML; preserve job title and all documents.
+- Best work → public-repo inventory plus README/source inspection, bounded relevant Drive notes, grounded descriptions and exact verified public URLs; honest synthetic/prototype labels; source reports remain private/nonshipping.
+- Integration → all original research articles/downloads/studies/resume/themes/native nav/Cal remain; full browser and production checks, independent source/content/visual review and current docs.
+
+## Current requirement to evidence
+
+- Mood and typography → desktop/phone first viewport + full-page captures; subdued material/shadow/silver boundaries integrated with layout, readable Mono hierarchy, intentional voids, no independent art object.
+- Composition → wide shared grid, offset opening prose, aligned experience ledger, research/projects spread and source/contact closure; no six identical sections or abandoned right column.
+- Dynamic atmosphere → real scroll/pointer/focus changes CSS lighting edges; no idle animation loop; reduced motion remains static while navigation works.
+- Full journeys → browser suite preserves current facts/6jobs/3projects/5repos/resume, anchor navigation, theme choices, coasts/arena/Cal, complete articles/figures/citations/downloads, noJS and admin isolation; no Three/WebGL loaded on normal home.
+- Delivery → production build/preview check, fresh independent visual + source review, current docs, final pad finish.
 
 ## Tasks
 
-- [x] T1 · Port the Cal stipple load-in to vanilla JS and land its dots on the page text
-      files: src/intro.js, src/intro.css, index.html
-      accept: node /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/checks/intro_check.mjs
-      notes: Frames that best show the handoff are in /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/T1/: - **Desktop:** f-3500 (outline, skip fading), f-4200 (a sheet of lines streaming in), f-4800 (dots landed as stippled words), f-5400 (crossfade), f-8500 (final page). - **2x crop:** z-4800.png, the landed dots up close; compare it to the same region of f-8500. - **Phone:** p-4100, p-4800, p-7000. - **Dark:** d-2500, d-4800, d-7000. - **Scrolled reload:** sr-landed.png. - **Resize re-plan:** ra-landed.png (resized to 420px wide during the assembly). Decisions and deviations the orchestrator should know: 1. **Dot count at the landing.** The outline's dots alone covered only about 40% of the glyph ink on desktop and about 20% on phone, so the words read as faint grey. At the settle each dot now splits into children that start exactly under their parent, up to 28k dots on desktop and 16k on phone. The outline itself still uses the 5000-dot mobile cap. This follows the reason for the cap (frame cost), not its letter: the settle is 1.7ms per frame on phone and 2.8ms on desktop in headless Chrome. If the cap should also apply to the landing, set LANDED_CAP_MOBILE = 5000, but phone text will then land sparse. 2. **Performance bug found and fixed.** A single path with thousands of exactly overlapping circles took about 1 second to fill on the first settle frame. The fix: paths are chunked at 1024 dots, children are not drawn until they leave their parent, and dots under 1px are drawn as squares of the same area. The fade is now CSS opacity on the canvas element, so overlapping dots fade as one layer. The only remaining 30–45ms frames are glyph sampling and pairing, and both fall in the static hold. 3. **Pairing dots to landing spots.** Both sets are sorted into rank bands by y, then by x within each band, instead of by angle. The outline shreds into rows and pours into the text column without dots crossing. Furthest-travel dots leave first, as in the old code. 4. **What gets rasterised besides plain text.** text-transform uppercase (the h2 text is mixed case in the source), the ::before marks (## and -), and link underlines. I measured Chrome's underline at baseline + text-underline-offset, and the gaps around descenders are copied too. Grey dates and ## marks land grey. 5. **Scroll lock and failsafe.** Scroll locks only on `html.intro-live`, which intro.js adds when it starts, so a module that never loads cannot trap scroll. That case is covered by a CSS failsafe that shows main at 4s; I verified it by blocking intro.js. The head also sets `scrollbar-gutter: stable` so the lock never reflows the text. 6. **Prefetch.** The head script starts `fetch('/stipple_data.json')` as `window.__introDots` as soon as it decides to play. If the data hasn't arrived after 2.5s, or the fetch fails, the intro skips straight to the page. 7. **Handled cases, all tested.** A width change during the settle quick-fades to the page; before the settle it re-lays the outline and re-plans the targets. Escape, Enter, a click anywhere and the skip button all work, and so does a scroll restored on reload. `pagehide` cleans up so a back/forward-cache restore isn't frozen mid-intro. A thrown error cleans up and logs to the console. 8. **Skip control.** Plain `[skip]` in 12px mono fg2, placed bottom-left at the text column's 40px inset (20px/32px on phone). It fades out when the settle starts, so the last frame contains only the page. 9. **Size and timing.** The built intro is 11.5 kB (5.3 kB gzipped). The whole intro takes about 5.8s from load.
-      attempts: 1
-      took: 26m
-- [x] T2 · Write the two research articles in pierre article style with the real figures
-      files: research/drosophila.html, research/redcarpet.html, src/site.css
-      accept: node /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/checks/articles_check.mjs
-      notes: (1) The title is `h2.top`, so it gets a "# " mark, which matches the home page's "# ABOUT" and puts "##" on the sections (PRESENTATIONS, FILES, FIGURES). Pierre uses "##" on its titles. (2) Additions beyond the brief, all sourced: a FILES section with each PDF plus a [Code] link to the GitHub repo from data.js projects; the verified page count and size on each PDF (poster 1 page, 2.3 MB; methods 21 pages, 13 MB); "Shao lab" in the Drosophila byline, taken from the old Landing.jsx copy; "Carpet Change Catcher." at the start of the methods note (the document's title in data.js, with its em dash dropped). (3) The article column is `main.wide` at 48em (80 columns). Captions sit on the line straight after the one-hairline frame, and figures are 2 lines apart. In dark mode images get `filter: brightness(0.9)` and are not inverted. Initials, surnames and "S. aureus" are joined with &nbsp;. (4) The home page publications list still breaks "R. / Oliver" across lines; T5 could add the same &nbsp; there. (5) public/work/redcarpet-summary.png isn't in data.js, so I left it out. (6) Puppeteer full-page screenshots show lazy images as blank white boxes. That comes from how the screenshot is taken, not from the pages. /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/T2/shoteager.mjs forces them to load first. Screenshots are in the same T2 folder.
-      attempts: 1
-      took: 26m
-- [x] T3 · Delete the React app, write 404.html, rewrite vercel.json and _redirects for the static site
-      files: 404.html, vercel.json, public/_redirects, src/App.jsx, src/main.jsx, src/pages, src/World3D.jsx
-      accept: bash /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/checks/config_check.sh
-      notes: - Before deleting, I grepped the repo (excluding node_modules, dist, .git). Nothing that stays imports the deleted files. The only hits were a comment in src/data.js mentioning src/icons.jsx, and the word "reduced-motion" in index.html. IntroAnimation.jsx imports only "react", which is harmless because nothing imports IntroAnimation.jsx, so Vite never bundles it. - URL fragments in redirects are kept (e.g. /experience -> /#experience). Vercel's docs say nothing about fragments, so I downloaded @vercel/routing-utils 6.6.0 into scratchpad and compiled this vercel.json with it. A redirect with no named segments passes the destination through unchanged, and the output was `{"src":"^/experience$","headers":{"Location":"/#experience"},"status":307}`. Browsers follow a fragment in a Location header. Cloudflare's _redirects docs say outright that destinations "can include fragments". In Netlify's parser a `#` only starts a comment at the beginning of a token, and `/#x` starts with `/`, so it is safe there too. - vercel.json has "cleanUrls": true and "trailingSlash": false, with no rewrites. It has 11 redirects, all `permanent: false` (307): /experience, /work and /cv go to /#experience; /projects to /#open-source; /ventures to /#ventures; /publications to /#publications; /research and /archive to /#research; /explore and /elsewhere to /; /resume to /Srujan_Yamali_SWE_Resume_June_2026.pdf. The compiled sources are exact matches like `^/research$`, so /research/redcarpet is not caught. Per the docs, cleanUrls serves research/redcarpet.html at /research/redcarpet and 308s the .html form to it. I left buildCommand and outputDirectory unset because the Vite preset defaults (vite build, dist) are correct. I also added `$schema`. - public/_redirects mirrors the same routes with 302 and has no catch-all. - The 404 page has no scripts and uses absolute URLs throughout, because Vercel serves it at whatever deep path was not found. It adds `<meta name="robots" content="noindex">`. The h2 gets its two-line top margin from an inline style (as pierre does), so the 404 doesn't depend on T2's article CSS and I didn't have to touch site.css. T5 may want to check that its spacing matches what T2 settles on. - The copy reads: "There is no page at this address. The site used to be spread over several pages that have since been folded into the home page, so whatever you were looking for is most likely there." - public/situationalawareness.pdf is copied into dist on every build, so it would go public with a CLI deploy. A git-based Vercel deploy leaves it out while it stays untracked. The user may want to know. - Left untouched: public/work/ (a directory in public/, contents not checked), the stale root dist/ from Aug 5, and the old `/research/:slug`-style content. There was no src/intro.css.
-      attempts: 1
-      took: 26m
-- [x] T4 · Critique the new home page against pierre.computer and recruiter needs (read-only)
-      files: /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/critique.md
-      accept: test -s /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/critique.md
-      notes: applied: résumé dates, grad year, SpaceX-first About, research mechanism restored, publications folded into Research glosses + article pages, ventures cut to 3 live domains, GitHub-only moved to Open source, Email me at, colophon 5 lines, 10ch rows, target=_blank, OG+canonical, 64px favicon, London ON Canada / Perth Australia. Skipped: impact numbers in About (keeps it pierre-basic; résumé carries them).
-      attempts: 1
-      took: 29m
-- [x] T5 · Integrate: apply critique, remove IntroAnimation.jsx/data.js, build, full visual verify
-      files: index.html, src/IntroAnimation.jsx, src/data.js
-      accept: cd /Users/srujanyamali/Downloads/Coding/Websites/personalweb && npm run build && ! test -e src/data.js && ! test -e src/IntroAnimation.jsx
-      deps: T1, T2, T3, T4
-- [x] T6 · Refine the home composition and coastal interaction, then verify desktop, mobile, themes, and intro handoff
-      files: index.html, src/home.css, src/coasts.js
-      accept: npm run build && git diff --check
-      notes: Direct implementation. Preserve October resume updates and factual content; inspect rendered desktop and mobile; verify controls, keyboard, reduced motion and intro.
+- [x] T6 · Recompose whole document around architectural atmosphere
+      files: index.html, src/manuscript.css, src/manuscript.js, src/theme.js, scripts/check-design.mjs
+      accept: npm run check:design
+- [x] T7 · Review atmospheric document and publish current local evidence
+      files: DESIGN.md, .impeccable/design.json, .impeccable/review/finish-review.md, .impeccable/review/technical-review.md, .impeccable/review/verdict.json, scripts/check-review.mjs, README.md
+      accept: npm run build && node scripts/check-review.mjs && git diff --check
+      deps: T6
+- [x] T8 · Align Cal particle handoff with current visible document text
+      files: src/intro.js, scripts/check-intro.mjs, package.json, README.md
+      accept: npm run check:intro && npm run build
+      deps: T7
+      notes: Approved v5 layout preserved. Match current type/tracking/colours; exclude closed disclosure ghost text and invisible generated content. Verify actual raster calls and handoff desktop/phone, dark/light, visible-study positivecontrol and Escape.
+- [x] T9 · Add native text art, repair window-relative skip link and curate evidence-backed work
+      files: index.html, src/manuscript.css, src/manuscript.js, src/text-study.js, scripts/check-design.mjs, scripts/check-intro.mjs, .impeccable/research/github-selection.md, .impeccable/research/drive-selection.md
+      accept: npm run check:design && npm run check:intro
+      deps: T8
+      notes: User asks cool text art, viewport skip control, Sentient inference/security noWindows, stronger GitHub/Drive work. Verify visible native art + static noJS/reducedmotion/Calintegration; keyboard skip fullyinwindow and focusesAbout; currentrole; actual curatedpubliclinks and synthetic-data prototype label; no private Drive payload in public build.
+- [x] T10 · Independently review text art, content evidence and integration; update actual docs
+      files: DESIGN.md, .impeccable/design.json, .impeccable/review/finish-review.md, .impeccable/review/verdict.json, .impeccable/review/technical-review.md, README.md, PRODUCT.md
+      accept: npm run build && node scripts/check-review.mjs && git diff --check
+      deps: T9
 ## Log
 
-- 2026-09-22 · thinkpad created
-- 2026-09-22 · dispatched wave: T1, T2, T3, T4
-- 2026-09-22 · set T1 · files=src/intro.js, src/intro.css, index.html
-- 2026-09-22 · wave 1 dispatched as workflow wf_d319f1f6-fec (T1 intro, T2 articles, T3 cleanup, T4 = 3 critics fidelity/recruiter/voice)
-- 2026-09-22 · done T1 (attempt 1) · verified: `/Users/srujanyamali/Downloads/Coding/claude-tools/thinkpad/pad verify T1` gave "intro check OK", exit 0. The same check also passed against a production build (`vite build` into scratch, then `vite preview` on :5477, stopped afterwards). I ran the 11-frame introshots sequence from the brief, plus phone (390x844 at DPR 2), dark, 2x crops and edge cases, and read the PNGs. The landed frames line up exactly with the final page at desktop, phone, dark, a scrolled reload and after a reflowing resize. No console errors anywhere.
-- 2026-09-22 · done T2 (attempt 1) · verified: `pad verify T2` printed "articles check OK" and exit 0. I screenshotted both pages full-page at 1440, at 390 and in dark, and read them: no horizontal overflow (scrollWidth = clientWidth), no image overflow on phone, and every gap between blocks measured as a whole line (0/20/40/60px). Home at 1440, 390 and dark is pixel-identical before and after my CSS change (PIL diff bbox None). A test build into the scratchpad succeeded and both built article pages have 0 scripts.
-- 2026-09-22 · done T3 (attempt 1) · verified: `/Users/srujanyamali/Downloads/Coding/claude-tools/thinkpad/pad verify T3` printed "config check OK" and exited 0. I screenshotted http://localhost:5391/404.html at 1440, 390 and 1440 dark and read the PNGs in /private/tmp/claude-501/-Users-srujanyamali-Downloads-Coding-Websites-personalweb/7857fe0a-6842-4826-ba5d-ab3e2bb1d10a/scratchpad/T3/. The page matches pierre's article header: "SRUJAN YAMALI █", then "← BACK TO HOME", two blank lines, "# 404 NOT FOUND", then one paragraph. The block cursor is missing in the 800ms shots because they caught the off half of the blink; the 1200ms shot shows it. I also ran a probe Vite build of index.html and 404.html into scratchpad/T3/dist (the real `npm run build` cannot pass until T2 writes research/*.html). It emitted dist/404.html with an absolute hashed stylesheet (/assets/site-*.css), and public/_redirects was copied into dist.
-- 2026-09-22 · done T4 (attempt 1) · verified: three critics (fidelity, recruiter, voice) returned ranked lists
-- 2026-09-22 · done T5 · Integrate: apply critique, remove IntroAnimation.jsx/data.js, build, full visual verify
-- 2026-09-22 · review wf_90ad380a-50f: 11 confirmed / 15 refuted; fixed WebKit overlay race (0/20 broken after), Tab/Enter focus, Stryda→www, Thoughts removed, 4 research caption/claim corrections, <wbr> in URLs; slides PDF page 1 left for user
-- 2026-10-18 · done T6 · Refine the home composition and coastal interaction, then verify desktop, mobile, themes, and intro handoff
-- 2026-10-18 · T6 verified: centered stage; drag and keyboard rotation; pause/play; both coasts; offscreen stop; research disclosure and fly; no overflow at 320/390/560/768/960/1280/1440; reduced motion; Cal intro handoff; PDF and research routes; no-JS reading. Desktop/mobile/light/dark screenshots inspected. Reviewer SVG disclosure correction applied.
+- 2026-11-02 · Resumed and checked prior pad, then preserved it in .impeccable/history/portfolio-before-living-markdown.md. Its tests/decisions covered rejected hero/sculpture designs. Current checks preserve every factual/functional requirement while replacing superseded visual criteria with the latest Markdown identity and integrated motion.
+- 2026-11-02 · done T1 · Restore Markdown identity and integrate living syntax space
+- 2026-11-02 · done T2 · Independent review and material repairs
+- 2026-11-02 · done T3 · Document shipped system and validate production
+- 2026-11-02 · set T4 · files=src/document-space.js, src/spatial-apertures.js, src/manuscript.js, src/manuscript.css, scripts/check-design.mjs, scripts/check-apertures.mjs, public/architecture/syntax-dark-desktop.webp.json, accept
+- 2026-11-02 · set T1 · files=index.html, src/manuscript.css, src/manuscript.js, src/document-space.js, .impeccable/history/glyph-prototype/syntax-glyphs.js, scripts/check-design.mjs, research/drosophila.html, research/redcarpet.html, 404.html
+- 2026-11-02 · done T4 · Recompose and refine the spatial artwork and motion
+- 2026-11-02 · Refined artwork into three persistent custom folded bracket apertures; removed logo swaps and nav-hover section previews. Independent geometry and visual reviews clear. Production acceptance verifies recovered canvas pixels, nine widths, AA settled theme contrast, all preserved journeys. Desktop/mobile films and four current fallback rasters inspected.
+- 2026-11-02 · done T5 · Independently review spatial craft and update actual documentation
+- 2026-11-02 · done T6 · Recompose whole document around architectural atmosphere
+- 2026-11-02 · Atmospheric v5 replaces dedicated 3D and cramped leftcolumn with a fullwidth asymmetric Markdown document. Production acceptance passed, including no WebGL/Three, nativeanchors, real CSS response/staticreducedmotion, all preserved journeys, open drawing folds at320 and noJS stickybacking. Independent source findings resolved; current desktop/mobile/light/dark captures and input-motion sheets inspected.
+- 2026-11-02 · done T7 · Review atmospheric document and publish current local evidence
+- 2026-11-03 · done T8 · Align Cal particle handoff with current visible document text
+- 2026-11-03 · Cal handoff now samples only rendered text, omits closed disclosure ghost ASCII, matches current font tracking and theme colours including CSS color-mix underlines. Five desktop/phone/theme/visible-study cases, captures and Escape passed against production; independent source/capture review clear.
+- 2026-11-06 · done T9 · Add native text art, repair window-relative skip link and curate evidence-backed work
+- 2026-11-06 · v6 production feature/Cal checks passed; current full/viewport/project/source/skip captures inspected. Independent visual/source/content reviews clear after bounding MLB wording. App Sound leads public picks; Stryda bio work explicitly prototype/synthetic data. Drive material remains private/nonshipping. Static ASCII trailing spaces encoded without changing DOM output.
+- 2026-11-06 · done T10 · Independently review text art, content evidence and integration; update actual docs
+
+
+## Superseded validation
+
+T1–T5 and their geometry-specific checks are preserved in .impeccable/history/portfolio-before-atmospheric-document.md. The latest user explicitly removes that mandatory scene and rejects its accompanying left layout. Current T6/T7 replace those assertions while preserving every content and journey check. Historical geometry checks are not current acceptance requirements.

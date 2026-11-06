@@ -51,14 +51,14 @@ const CHUNK = 1024; // dots per path, see paint()
 const TAU = Math.PI * 2;
 
 // The theme is settled before this runs (the <head> script sets data-theme
-// from the visitor's clock or their saved choice); the OS setting is only the
+// from the public default, saved choice or explicit Auto); the OS setting is only the
 // fallback for a page without it.
 const DARK = document.documentElement.dataset.theme
   ? document.documentElement.dataset.theme === "dark"
   : matchMedia("(prefers-color-scheme: dark)").matches;
-const INK = DARK
-  ? [242, 241, 237] // #f2f1ed
-  : [18, 18, 17]; // #121211
+const pageInk = (getComputedStyle(document.body).color.match(/[\d.]+/g) || [])
+  .slice(0, 3).map(Number);
+const INK = pageInk.length === 3 ? pageInk : DARK ? [239, 239, 235] : [18, 18, 17];
 
 const root = document.documentElement;
 const main = document.querySelector("main");
@@ -333,8 +333,8 @@ function run() {
      the outline pours into the header, the bottom into the last lines on
      screen, and nothing crosses anything else on the way. Sorting both by
      angle around a centre (what the relief handoff did) only keeps one of the
-     two axes in order, and with the text sitting top-left the other axis turns
-     into dots flying through each other. */
+     two axes in order, and with text spread across the page the other axis
+     turns into dots flying through each other. */
   function assign(T) {
     // Split to one dot per landing spot. Children are handed out round-robin,
     // so every parent gets the same number give or take one.
@@ -602,8 +602,8 @@ function bandOrder(xs, ys) {
    element's own computed font, so the canvas copy lines up with the page to
    the pixel. The baseline is the box top plus the font's ascent, which is how
    the box was built in the first place. Three things the text nodes alone do
-   not carry are added back by hand: text-transform (the headings are
-   lowercase in the source), ::before/::after content (the ## and - marks),
+   not carry are added back by hand: computed text-transform and tracking,
+   ::before/::after content (the ## and - marks),
    and link underlines, which Chrome draws at baseline + text-underline-offset
    and breaks around descenders.
 
@@ -615,7 +615,15 @@ function sampleText(n, cap, vw, vh) {
   if (!main || !n) return null;
   const S = SAMPLE_SCALE;
   const CODE = 28;
-  const probe = document.createElement("canvas").getContext("2d");
+  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const readColour = (css) => {
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = `rgb(${INK.join(",")})`;
+    probe.fillStyle = css;
+    probe.fillRect(0, 0, 1, 1);
+    return probe.getImageData(0, 0, 1, 1).data;
+  };
+  const ground = readColour(getComputedStyle(document.body).backgroundColor);
   const range = document.createRange();
 
   const colours = [];
@@ -623,8 +631,11 @@ function sampleText(n, cap, vw, vh) {
   const groupOf = (css) => {
     let g = colourIndex.get(css);
     if (g !== undefined) return g;
-    const rgb = (css.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
-    const c = rgb.length === 3 ? rgb : INK;
+    // The current document uses color-mix() underlines. Let the browser
+    // resolve CSS colours, including alpha and color(srgb ...), to sRGB.
+    const rgba = readColour(css);
+    const a = rgba[3] / 255;
+    const c = [0, 1, 2].map(i => rgba[i] * a + ground[i] * (1 - a));
     if (colours.length < 8) {
       g = colours.push(c) - 1;
     } else {
@@ -663,6 +674,32 @@ function sampleText(n, cap, vw, vh) {
     return u;
   };
 
+  // Range boxes can exist for content skipped by a closed <details>. Walk
+  // the rendered ancestors explicitly. Main's opacity is intentionally zero
+  // during this measurement; descendants' own hidden states still apply.
+  const visibility = new WeakMap();
+  const isRendered = (el) => {
+    if (visibility.has(el)) return visibility.get(el);
+    let visible = getComputedStyle(el).visibility === "visible";
+    for (let ancestor = el; ancestor && ancestor !== main; ancestor = ancestor.parentElement) {
+      const cs = getComputedStyle(ancestor);
+      if (ancestor.hidden || cs.display === "none"
+        || Number(cs.opacity) === 0 || cs.contentVisibility === "hidden") {
+        visible = false;
+        break;
+      }
+      if (ancestor.tagName === "DETAILS" && !ancestor.open) {
+        const summary = [...ancestor.children].find(child => child.tagName === "SUMMARY");
+        if (!summary?.contains(el)) {
+          visible = false;
+          break;
+        }
+      }
+    }
+    visibility.set(el, visible);
+    return visible;
+  };
+
   const styles = new Map();
   const styleOf = (el, pseudo) => {
     const key = pseudo ? null : el;
@@ -673,7 +710,8 @@ function sampleText(n, cap, vw, vh) {
     const m = probe.measureText("x");
     const st = {
       font,
-      hidden: cs.visibility !== "visible",
+      hidden: !isRendered(el) || cs.visibility !== "visible" || Number(cs.opacity) === 0,
+      letterSpacing: cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing,
       g: groupOf(cs.color),
       ascent: m.fontBoundingBoxAscent ?? parseFloat(cs.fontSize) * 0.95,
       transform: cs.textTransform,
@@ -706,7 +744,7 @@ function sampleText(n, cap, vw, vh) {
   const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const text = node.data;
-    if (!/\S/.test(text) || !node.parentElement) continue;
+    if (!/\S/.test(text) || !node.parentElement || !isRendered(node.parentElement)) continue;
     range.selectNodeContents(node);
     if (!onScreen(range.getBoundingClientRect())) continue;
     const st = styleOf(node.parentElement);
@@ -761,16 +799,18 @@ function sampleText(n, cap, vw, vh) {
     return range.getBoundingClientRect();
   };
   for (const el of main.querySelectorAll("*")) {
+    if (!isRendered(el)) continue;
     for (const pseudo of ["::before", "::after"]) {
       const cs = getComputedStyle(el, pseudo);
       const m = /^"((?:[^"\\]|\\.)*)"/.exec(cs.content || "");
-      if (!m || cs.display === "none" || cs.visibility !== "visible") continue;
+      if (!m || cs.display === "none" || cs.visibility !== "visible" || Number(cs.opacity) === 0) continue;
       const str = m[1].replace(/\\(.)/g, "$1");
       if (!/\S/.test(str)) continue;
       const anchor = edgeRect(el, pseudo === "::before");
       if (!anchor || !onScreen(anchor)) continue;
       const st = styleOf(el, pseudo);
       probe.font = st.font;
+      probe.letterSpacing = st.letterSpacing;
       const text = cased(str, st.transform);
       const width = probe.measureText(text).width;
       const x = pseudo === "::before" ? anchor.left - width : anchor.right;
@@ -785,7 +825,7 @@ function sampleText(n, cap, vw, vh) {
   const icons = [];
   for (const svg of main.querySelectorAll("svg.icon")) {
     const r = svg.getBoundingClientRect();
-    if (!(r.width > 0) || !onScreen(r)) continue;
+    if (!(r.width > 0) || !onScreen(r) || !isRendered(svg)) continue;
     const vb = svg.viewBox && svg.viewBox.baseVal;
     const k = r.width / ((vb && vb.width) || 24);
     const cs = getComputedStyle(svg);
@@ -825,6 +865,7 @@ function sampleText(n, cap, vw, vh) {
     for (const [text, x, y, st] of glyphs) {
       if (!st.ul) continue;
       c.font = st.font;
+      c.letterSpacing = st.letterSpacing;
       c.strokeText(text, x, y);
     }
     c.globalCompositeOperation = "source-over";
@@ -832,6 +873,7 @@ function sampleText(n, cap, vw, vh) {
   let font = "";
   for (const [text, x, y, st] of glyphs) {
     if (st.font !== font) c.font = font = st.font;
+    c.letterSpacing = st.letterSpacing;
     c.fillStyle = code(st.g);
     c.fillText(text, x, y);
   }

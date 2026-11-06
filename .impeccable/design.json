@@ -1,125 +1,300 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-19T01:45:41.019250+00:00",
+  "generatedAt": "2026-11-06T23:34:27.431729+00:00",
   "title": "Design System: Srujan Yamali",
   "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink"
+      },
+      "paper-secondary": {
+        "role": "neutral",
+        "displayName": "Paper secondary"
+      },
+      "paper-punctuation": {
+        "role": "neutral",
+        "displayName": "Paper punctuation"
+      },
+      "paper-wash": {
+        "role": "neutral",
+        "displayName": "Paper wash"
+      },
+      "paper-plane": {
+        "role": "neutral",
+        "displayName": "Paper plane"
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Paper edge"
+      },
+      "paper-shadow": {
+        "role": "neutral",
+        "displayName": "Paper shadow"
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal"
+      },
+      "silver-white": {
+        "role": "primary",
+        "displayName": "Silver white"
+      },
+      "charcoal-secondary": {
+        "role": "neutral",
+        "displayName": "Charcoal secondary"
+      },
+      "charcoal-punctuation": {
+        "role": "neutral",
+        "displayName": "Charcoal punctuation"
+      },
+      "charcoal-wash": {
+        "role": "neutral",
+        "displayName": "Charcoal wash"
+      },
+      "charcoal-plane": {
+        "role": "neutral",
+        "displayName": "Charcoal plane"
+      },
+      "charcoal-edge": {
+        "role": "neutral",
+        "displayName": "Charcoal edge"
+      },
+      "charcoal-shadow": {
+        "role": "neutral",
+        "displayName": "Charcoal shadow"
+      },
+      "selection-gold": {
+        "role": "primary",
+        "displayName": "Selection gold"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "headline-tablet": {
+        "displayName": "Headline tablet",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "headline-mobile": {
+        "displayName": "Headline mobile",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "headline-small": {
+        "displayName": "Headline small",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "article-title": {
+        "displayName": "Article title",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "article-title-mobile": {
+        "displayName": "Article title mobile",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "body-mobile": {
+        "displayName": "Body mobile",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "section-title-mobile": {
+        "displayName": "Section title mobile",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "supporting": {
+        "displayName": "Supporting",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "label-mobile": {
+        "displayName": "Label mobile",
+        "purpose": "Observed atmospheric manuscript role."
+      },
+      "about-lead": {
+        "displayName": "About lead",
+        "purpose": "Opening About paragraph on desktop; phone counterpart is 14px/25px."
+      },
+      "contact-link": {
+        "displayName": "Contact link",
+        "purpose": "Contact email; inherits 24px line height on phones."
+      },
+      "project-title": {
+        "displayName": "Project title",
+        "purpose": "Desktop project destination links in the staggered project list."
+      },
+      "project-title-mobile": {
+        "displayName": "Project title mobile",
+        "purpose": "Project destination links through the 760px phone breakpoint."
+      },
+      "project-name": {
+        "displayName": "Unlinked project name",
+        "purpose": "Plain project title without a public destination; medium weight, not link styling."
+      },
+      "project-name-mobile": {
+        "displayName": "Unlinked project name mobile",
+        "purpose": "Phone counterpart of the medium-weight plain project title."
+      }
+    },
+    "shadows": [
+      {
+        "name": "atmospheric-edge",
+        "value": "-36px 30px 90px -24px var(--plane-shadow)",
+        "purpose": "Diffuse shadow of the cropped tonal field; not a control elevation."
+      }
+    ],
     "motion": [
       {
-        "name": "home-link-transition",
-        "value": "text-decoration-color 150ms ease",
-        "purpose": "Home link hover; disabled for reduced motion."
+        "name": "link-color",
+        "value": "color 160ms ease, text-decoration-color 160ms ease",
+        "purpose": "Quiet link response; removed for reduced motion."
       },
       {
-        "name": "coast-frame-interval",
-        "value": "100ms",
-        "purpose": "Rotating character sculpture; paused for reduced motion and when hidden."
+        "name": "atmosphere-transform",
+        "value": "900ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Smooth scroll and fine-pointer input; no idle loop."
       },
       {
-        "name": "intro-assemble",
-        "value": "2.2s",
-        "purpose": "Cal particle assembly."
+        "name": "atmosphere-light",
+        "value": "opacity 500ms ease",
+        "purpose": "Link hover and focus use the same atmospheric illumination."
       },
       {
-        "name": "intro-hold",
-        "value": "0.9s",
-        "purpose": "Minimum Cal particle hold."
+        "name": "navigation-ground",
+        "value": "opacity 180ms ease",
+        "purpose": "With JavaScript, reveal the viewport-wide ground fade when navigation sticks; without JavaScript its ground remains visible."
       },
       {
-        "name": "intro-settle",
-        "value": "2.6s",
-        "purpose": "Particles settle onto page text."
-      },
-      {
-        "name": "intro-skip",
-        "value": "450ms",
-        "purpose": "Skip fade."
+        "name": "navigation-transition",
+        "value": "180ms",
+        "purpose": "Cross-document view transition; removed for reduced motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "home-tablet-max",
+        "name": "small-phone-max",
+        "value": "380px"
+      },
+      {
+        "name": "phone-max",
         "value": "760px"
       },
       {
-        "name": "home-mobile-max",
-        "value": "560px"
-      },
-      {
-        "name": "article-mobile-max",
-        "value": "520px"
+        "name": "intermediate-max",
+        "value": "1000px"
       }
     ]
   },
   "components": [
     {
-      "name": "Home link",
-      "kind": "custom",
-      "refersTo": "home-link",
-      "description": "Underlined project and research links.",
-      "html": "<a class=\"ds-link\" href=\"#research\">Research</a>",
-      "css": ".ds-link{font-family:var(--font,monospace);font-size:12px;line-height:1.8;color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--fg) 35%,transparent);text-underline-offset:4px;transition:text-decoration-color 150ms ease}.ds-link:hover{text-decoration-color:var(--fg)}.ds-link:focus-visible{outline:2px solid var(--fg);outline-offset:2px;text-decoration:none}@media(prefers-reduced-motion:reduce){.ds-link{transition:none}}"
-    },
-    {
-      "name": "Contact navigation",
-      "kind": "nav",
-      "description": "Plain contact and profile links in the masthead.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Contact and profiles\"><a href=\"mailto:srujanyamali@berkeley.edu\">Email</a><a href=\"https://github.com/srujyama\">GitHub</a><a href=\"https://linkedin.com/in/srujanyamali\">LinkedIn</a></nav>",
-      "css": ".ds-nav{font-family:var(--font,monospace);font-size:12px;line-height:1.8;display:flex;flex-wrap:wrap;column-gap:24px;align-items:center}.ds-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--fg);text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-underline-offset:4px}.ds-nav a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}"
-    },
-    {
-      "name": "Coast control",
-      "kind": "button",
-      "refersTo": "coast-control",
-      "description": "Coast selection; pressed state underlines the current place.",
-      "html": "<div class=\"ds-coasts\"><button aria-pressed=\"true\">Berkeley</button><button aria-pressed=\"false\">Delaware</button></div>",
-      "css": ".ds-coasts{display:flex;gap:8px;align-items:center}.ds-coasts button{font-family:var(--font,monospace);font-size:12px;line-height:1.8;min-height:40px;padding:4px 3px;border:0;background:none;color:var(--fg2);cursor:pointer}.ds-coasts button:hover{color:var(--fg)}.ds-coasts button:focus-visible{outline:1px solid var(--fg);outline-offset:2px;}.ds-coasts button[aria-pressed=\"true\"]{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}@media(max-width:560px){.ds-coasts button{min-height:44px}}"
-    },
-    {
-      "name": "Coast playback",
-      "kind": "button",
-      "refersTo": "coast-motion",
-      "description": "Pause/play control for the text sculpture.",
-      "html": "<button class=\"ds-motion\" aria-label=\"Pause text animation\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 3v10M11 3v10\"/></svg><span>Pause</span></button>",
-      "css": ".ds-motion{font-family:var(--font,monospace);font-size:12px;line-height:1.8;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px;border:0;background:none;color:var(--fg2);cursor:pointer}.ds-motion svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.ds-motion:hover{color:var(--fg)}.ds-motion:focus-visible{outline:1px solid var(--fg);outline-offset:2px;}@media(max-width:560px){.ds-motion{min-width:44px;min-height:44px;justify-content:center}.ds-motion span{display:none}}"
-    },
-    {
-      "name": "Research disclosure",
-      "kind": "custom",
-      "refersTo": "research-disclosure",
-      "description": "Native disclosure containing the fly assay demo; chevron indicates open state.",
-      "html": "<details class=\"ds-demo\"><summary>The fly assay, in motion<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></summary></details>",
-      "css": ".ds-demo{font-family:var(--font,monospace);font-size:12px;line-height:1.8;color:var(--fg);margin-top:24px;border-block:1px solid var(--divider,color-mix(in srgb,var(--fg) 15%,var(--bg)))}.ds-demo summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;list-style:none;cursor:pointer}.ds-demo summary::-webkit-details-marker{display:none}.ds-demo summary:focus-visible{outline:1px solid var(--fg);outline-offset:2px;}.ds-demo svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.ds-demo[open] svg{transform:rotate(180deg)}"
-    },
-    {
       "name": "Theme control",
       "kind": "button",
-      "refersTo": "theme-button",
-      "description": "Home footer theme selection; active option is underlined.",
-      "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Colour theme\"><button aria-pressed=\"true\">Auto</button><button aria-pressed=\"false\">Light</button><button aria-pressed=\"false\">Dark</button></div>",
-      "css": ".ds-theme{display:flex;gap:16px}.ds-theme button{font-family:var(--font,monospace);font-size:12px;line-height:1.8;min-height:32px;padding:0;border:0;background:none;color:var(--fg2);cursor:pointer}.ds-theme button[aria-pressed=\"true\"]{color:var(--fg);text-decoration:underline}.ds-theme button:hover{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.ds-theme button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}"
+      "refersTo": "theme-control",
+      "description": "Lowercase text choices with stable selected brackets.",
+      "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Colour theme\"><button aria-pressed=\"false\">auto</button><button aria-pressed=\"false\">light</button><button aria-pressed=\"true\">dark</button></div>",
+      "css": ".ds-theme{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);display:flex;gap:18px;font-size:12px}.ds-theme button{font:inherit;color:var(--fg2,#a9aba5);min-height:44px;padding:0;border:0;background:none;cursor:pointer}.ds-theme button::before{content:\"[\"}.ds-theme button::after{content:\"]\"}.ds-theme button[aria-pressed=\"false\"]::before,.ds-theme button[aria-pressed=\"false\"]::after{visibility:hidden}.ds-theme button[aria-pressed=\"true\"],.ds-theme button:hover{color:var(--fg,#efefeb)}.ds-theme button:hover{text-decoration:underline;text-underline-offset:3px}.ds-theme button:focus-visible{outline:1px solid var(--fg2,#a9aba5);outline-offset:6px}.ds-theme button:active{opacity:.7}@media(max-width:760px){.ds-theme{gap:12px;font-size:11px}}@media(max-width:380px){.ds-theme{gap:8px}}"
+    },
+    {
+      "name": "Internal wikilink",
+      "kind": "custom",
+      "refersTo": "internal-link",
+      "description": "Semantic internal link with literal double brackets.",
+      "html": "<a class=\"ds-wiki\" href=\"/research/drosophila\">Measuring behaviour in Drosophila</a>",
+      "css": ".ds-wiki{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);font-size:15px;line-height:26px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--fg,#efefeb) 45%,transparent);text-underline-offset:5px;transition:color 160ms ease,text-decoration-color 160ms ease}.ds-wiki::before{content:\"[[\";color:var(--fg3,#858880)}.ds-wiki::after{content:\"]]\";color:var(--fg3,#858880)}.ds-wiki:hover{text-decoration-color:var(--fg,#efefeb)}.ds-wiki:focus-visible{outline:1px solid var(--fg2,#a9aba5);outline-offset:6px}.ds-wiki:active{opacity:.7}@media(max-width:760px){.ds-wiki{font-size:14px;line-height:24px}}@media(prefers-reduced-motion:reduce){.ds-wiki{transition:none}}"
+    },
+    {
+      "name": "External project entry",
+      "kind": "custom",
+      "refersTo": "external-link",
+      "description": "Plain Markdown destination and supporting description.",
+      "html": "<div class=\"ds-entry\"><a href=\"https://github.com/Srujyama/AppSound\">App Sound</a><span class=\"ds-destination\">(Swift, Core Audio, C)</span><span class=\"ds-note\">A native macOS mixer for per-app volume and mute, with a C audio-processing layer.</span></div>",
+      "css": ".ds-entry{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);font-size:15px;line-height:26px;padding-left:2ch}.ds-entry::before{content:\"- \";margin-left:-2ch}.ds-entry a{color:inherit;font-size:18px;line-height:30px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--fg,#efefeb) 45%,transparent)}.ds-entry a::before{content:\"[\";color:var(--fg3,#858880)}.ds-entry a::after{content:\"]\";color:var(--fg3,#858880)}.ds-destination{margin-inline-start:.6ch;font-size:12px;color:var(--fg2,#a9aba5);overflow-wrap:anywhere}.ds-note{display:block;margin-top:8px;font-size:13px;line-height:23px;color:var(--fg2,#a9aba5)}.ds-entry a:hover{text-decoration-color:var(--fg,#efefeb)}.ds-entry a:focus-visible{outline:1px solid var(--fg2,#a9aba5);outline-offset:6px}.ds-entry a:active{opacity:.7}@media(max-width:760px){.ds-entry{font-size:14px;line-height:24px}.ds-entry a{font-size:16px}}"
+    },
+    {
+      "name": "Section map",
+      "kind": "nav",
+      "refersTo": "section-link",
+      "description": "Wrapping sticky wayfinding with current-location underline. With JavaScript the ground is initially transparent and fades in when stuck; without JavaScript the ground stays visible.",
+      "html": "<nav class=\"ds-map\" aria-label=\"On this page\"><a href=\"#about\" aria-current=\"location\">about</a><a href=\"#experience\">experience</a><a href=\"#research\">research</a><a href=\"#ventures\">projects</a><a href=\"#open-source\">source</a><a href=\"#contact\">contact</a></nav>",
+      "css": ".ds-map{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);display:flex;flex-wrap:wrap;gap:0 26px;font-size:12px}.ds-map a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg2,#a9aba5);text-decoration:none}.ds-map a::before{content:\"[\";color:var(--fg3,#858880)}.ds-map a::after{content:\"]\";color:var(--fg3,#858880)}.ds-map a[aria-current=\"location\"]{color:var(--fg,#efefeb);text-decoration:underline;text-underline-offset:5px}.ds-map a:hover{text-decoration:underline;text-underline-offset:5px}.ds-map a:focus-visible{outline:1px solid var(--fg2,#a9aba5);outline-offset:6px}.ds-map a:active{opacity:.7}@media(max-width:1000px){.ds-map{gap:0 20px}}@media(max-width:760px){.ds-map{gap:0 18px;font-size:11px}}@media(max-width:380px){.ds-map{gap:0 16px}}"
+    },
+    {
+      "name": "Study disclosure",
+      "kind": "custom",
+      "refersTo": "study-disclosure",
+      "description": "Native fold with plus/minus syntax and quiet summary.",
+      "html": "<details class=\"ds-study\"><summary>Between two coasts</summary><p>Sather Tower \u00b7 Berkeley, CA</p></details>",
+      "css": ".ds-study{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);margin-top:30px;font-size:12px;line-height:26px}.ds-study summary{cursor:pointer;color:var(--fg2,#a9aba5);min-height:44px;list-style:none;display:flex;align-items:center;gap:10px}.ds-study summary::-webkit-details-marker{display:none}.ds-study summary::before{content:\"+ \";color:var(--fg3,#858880)}.ds-study[open]>summary::before{content:\"- \"}.ds-study summary:hover{color:var(--fg,#efefeb)}.ds-study summary:focus-visible{outline:1px solid var(--fg2,#a9aba5);outline-offset:6px}.ds-study summary:active{opacity:.7}.ds-study p{margin-block:26px}"
+    },
+    {
+      "name": "Unlinked project entry",
+      "kind": "custom",
+      "refersTo": "project-name",
+      "description": "Plain medium-weight project name with explicit prototype metadata and supporting description.",
+      "html": "<div class=\"ds-entry\"><strong class=\"ds-project-name\">Stryda Bio Data Refinery</strong><span class=\"ds-destination\">(prototype, synthetic data)</span><span class=\"ds-note\">A pipeline for turning protein-biophysics measurements into traceable, ML-ready datasets.</span></div>",
+      "css": ".ds-entry{font-family:var(--font,'JetBrains Mono Variable',ui-monospace,monospace);color:var(--fg,#efefeb);font-size:15px;line-height:26px;padding-left:2ch}.ds-entry::before{content:\"- \";margin-left:-2ch}.ds-project-name{font-weight:500;color:inherit;font-size:18px;line-height:30px;}.ds-destination{margin-inline-start:.6ch;font-size:12px;color:var(--fg2,#a9aba5);overflow-wrap:anywhere}.ds-note{display:block;margin-top:8px;font-size:13px;line-height:23px;color:var(--fg2,#a9aba5)}@media(max-width:760px){.ds-entry{font-size:14px;line-height:24px}.ds-project-name{font-weight:500;font-size:16px}}"
+    },
+    {
+      "name": "Native text light study",
+      "kind": "custom",
+      "description": "Static neutral fallback: two interleaved light folds drawn with 16 \u00d7 60 ASCII cells. Drawing dimensions are outside the UI type ramp.",
+      "html": "<figure class=\"ds-text-study\" role=\"img\" aria-label=\"An abstract study of light drawn with text.\"><pre class=\"ds-text-study-art\" aria-hidden=\"true\">       ......                                               \n  ..,,,:::::::,,,,...                                       \n ,:;;;;;+++=======+;:,,..                                   \n         ...,,,:;+=***=+;:,..                               \n                 ..,:;+=***+;:,..                           \n     ..,,,,,...       .,,;+=**=+;:,..                       \n ,,,,,,,,,:::;;;;::,..    .,,;+***=+;:,...                  \n               ..,:;;;;:,.    .,:;+***=+;:,,,.....          \n                     .,:;;;:,.    .,,;+=***==+;;::,,,,,,,,. \n                         .,:;+;:,.     .,,:;;+++=+++++;;:,. \n                             .,:;;;:,.       .........      \n                                 .,:;;;:,,.                 \n                                     .,::;;;;:,,,.......... \n                                          ..,,,::::::,,,.   \n                                                            \n                                                            </pre></figure>",
+      "css": ".ds-text-study{margin:44px 0 0;width:max-content;max-width:100%}.ds-text-study-art{margin:0;font:8px/10px var(--font,\"JetBrains Mono Variable\",ui-monospace,monospace);letter-spacing:.03em;color:var(--fg2,#a9aba5);white-space:pre;overflow-wrap:normal;user-select:none}@media(max-width:760px){.ds-text-study{margin-top:30px}.ds-text-study-art{font-size:7px;line-height:8px;letter-spacing:0}}"
     }
   ],
   "narrative": {
-    "northStar": "Restrained personal portfolio",
-    "overview": "The home keeps the paper-and-ink palette and JetBrains Mono while using a centered composition, distinct type sizes, and normal headings and links. Its personal element is a centered, draggable character sculpture of Sather Tower or the Delaware lighthouse, with the Cal particle intro retained.\n\nScope matters: `src/home.css` applies to the `.portfolio` home only. `src/site.css` still supplies the older research articles' smaller type, Markdown markers, and article figures. Those routes have not received the home redesign.",
+    "northStar": "Atmospheric Markdown",
+    "overview": "A personal document composed in light and shadow. JetBrains Mono, literal Markdown marks, plain destinations and personal writing retain the text-file identity, while larger reading type and a wide, staggered composition give the content room. Deep charcoal and silver-white are the public default; warm paper preserves the same structure.\n\nThe atmospheric-markdown-v6 system carries architectural mass through cropped tonal planes, one precise edge, a broad shadow and deliberate empty space. The atmosphere fills the viewport and responds gently to reading and link exploration. A small native text light study sits below the profile links. The document itself supplies the composition: offset opening prose, an experience ledger, staggered research and projects, then quieter source and contact sections. Public articles share its typography and palette; administration keeps its independent base styling.",
     "keyCharacteristics": [
-      "Monospaced type, restrained neutral colors, and gold text selection.",
-      "Centered home with open spacing and an unframed sculpture.",
-      "Text controls, underlined states, and visible keyboard focus."
+      "JetBrains Mono, literal Markdown syntax and readable prose.",
+      "Charcoal default with a complete warm-paper theme.",
+      "Broad shared grid, staggered text and deliberate negative space.",
+      "Cropped tonal depth and native text art with input-driven motion and a static reduced-motion state."
     ],
-    "rules": [],
+    "rules": [
+      {
+        "name": "The Paper and Ink Rule",
+        "body": "Theme changes the whole reading ground and tonal atmosphere together. Gold belongs to text selection; information stays neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Document Grammar Rule",
+        "body": "Keep JetBrains Mono and literal Markdown marks as the shared reading and interface language; hierarchy comes from measured size, weight, spacing and composition.",
+        "section": "typography"
+      },
+      {
+        "name": "The Atmospheric Field Rule",
+        "body": "Convey mass through cropped tone, a precise edge and broad shadow across the page. Keep atmosphere subordinate to legible native content.",
+        "section": "elevation"
+      }
+    ],
     "dos": [
-      "Do use the existing paper/ink variables in both themes.",
-      "Do apply the home type hierarchy and spacing only within the home scope.",
-      "Do retain the sculpture's drag, keyboard, pause, and reduced-motion behavior.",
-      "Don't reintroduce Markdown heading or link wrappers on the refined home.",
-      "Don't describe the older research articles as redesigned.",
-      "Don't replace the existing inline SVG marks with text glyph icons."
+      "Do keep the personal Markdown syntax, semantic links and factual writing.",
+      "Do compose the whole document through typography, staggered alignment and deliberate empty space.",
+      "Do preserve both themes, visible keyboard focus and readable content without JavaScript.",
+      "Do keep atmosphere and text-study motion input-driven, with a neutral text baseline for reduced motion.",
+      "Do retain research figures, citations, original studies and real destinations."
     ],
     "donts": [
-      "Don't reintroduce Markdown heading or link wrappers on the refined home.",
-      "Don't describe the older research articles as redesigned.",
-      "Don't replace the existing inline SVG marks with text glyph icons."
+      "Don't restore a dedicated sculptural artwork stage or cramped text-plus-object composition.",
+      "Don't replace the document identity with a giant sans-serif hero, project cards or fake editor chrome.",
+      "Don't use the supplied reference pixels or reproduce its tunnel.",
+      "Don't apply the atmospheric shadow to controls or use drawing-cell type sizes for reading text."
     ]
   }
 }
