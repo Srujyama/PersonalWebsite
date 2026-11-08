@@ -257,7 +257,7 @@ The fixed decorative field is hidden from assistive technology and accepts no po
 
 ### Native study disclosures
 
-Coastal and fly studies remain optional native details folds. Summaries use a quiet `+` changing to `-` when open, (12px) text and at least (44px) height. The coastal controls remain borderless text actions with selected underlines and keyboard/drag support. Existing computational studies and the explicitly invoked Cal introduction are progressive enhancements outside the atmospheric field.
+Coastal and fly studies remain optional native details folds. Summaries use a quiet `+` changing to `-` when open, (12px) text and at least (44px) height. The coastal controls remain borderless text actions with selected underlines and keyboard/drag support. Existing computational studies and the Cal introduction, which plays on fresh arrivals and reloads, are progressive enhancements outside the atmospheric field.
 
 ### Articles and return links
 

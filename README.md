@@ -8,7 +8,7 @@ npm run dev
 npm run build
 ```
 
-The public pages default to Dark. Saved Light/Dark choices are respected, and explicit Auto follows the visitor's local clock. Administration keeps its original theme behavior and stylesheet. The original Cal introduction is available at `/?intro` and through the footer. Sentient is described as inference and security. Featured work is curated from public implementation evidence and relevant Drive project notes; the bio-data Stryda project is explicitly a synthetic-data prototype. Research figures/citations/downloads, résumé, analytics and native study disclosures remain intact.
+The public pages default to Dark. Saved Light/Dark choices are respected, and explicit Auto follows the visitor's local clock. Administration keeps its original theme behavior and stylesheet. The original Cal introduction plays on a fresh arrival or a reload of `/` (never on in-site navigation, back/forward or reduced motion), and can be replayed at `/?intro` or through the footer; `/?nointro` skips it. Sentient is described as inference and security. Featured work is curated from public implementation evidence and relevant Drive project notes; the bio-data Stryda project is explicitly a synthetic-data prototype. Research figures/citations/downloads, résumé, analytics and native study disclosures remain intact.
 
 With the local server running:
 
