@@ -124,36 +124,33 @@ footer > * + * { margin-top: 12px; }
   .marks > :nth-child(4) { display: none; }
 }
 
-.offer { width: min(100%, 370px); }
-.offer figcaption { margin: 0 0 17px; line-height: 18px; }
-.offer figcaption a {
-  position: relative; display: inline-block; width: auto; padding: 4px 9px;
-  color: var(--paper); background: var(--fg); text-transform: uppercase;
-  font-size: 11px; font-weight: 600; text-decoration: none;
+.offer { --actor-width: 108px; width: min(100%, 480px); }
+.protocol-actors { display: flex; justify-content: space-between; gap: 8px; }
+.protocol-actors b {
+  width: var(--actor-width); padding: 3px 0; border: 1px solid var(--fg);
+  text-align: center; font-size: 11px; line-height: 18px; font-weight: 600;
 }
-.offer figcaption a::after { content: ""; position: absolute; right: 10px; bottom: -7px; border-top: 7px solid var(--fg); border-left: 7px solid transparent; }
-.offer figcaption a:hover { text-decoration: underline; }
-.offer-frame { border: 1px solid var(--fg); margin-inline: 13px 8px; padding: 8px; position: relative; }
-.offer-frame::before, .offer-frame::after { content: ""; position: absolute; border: 1px solid var(--fg); pointer-events: none; }
-.offer-frame::before { inset: -7px -1px auto -1px; height: 5px; transform: skewX(-45deg); transform-origin: left bottom; }
-.offer-frame::after { inset: -1px -7px -1px auto; width: 5px; transform: skewY(-45deg); transform-origin: left top; }
-.offer-sheet { border: 1px solid var(--mark); padding: 10px 14px 12px; }
-.offer-sheet p { font-size: 11px; line-height: 20px; }
-.offer-sheet .offer-claim { margin-top: 7px; color: var(--fg2); text-align: right; }
-.offer-sheet img { width: 76%; margin: 21px auto 0; image-rendering: pixelated; }
-.offer-fields { display: grid; align-items: start; grid-template-columns: repeat(3, 1fr); margin: 10px 0 0 15px; text-align: center; line-height: 18px; }
-.offer-fields > div { position: relative; padding-top: 26px; }
-.offer-fields > div:nth-child(2) { padding-top: 49px; }
-.offer-fields > div:nth-child(3) { padding-top: 34px; }
-.offer-fields > div::before { content: ""; position: absolute; top: 0; bottom: 40px; left: 50%; border-left: 1px dashed var(--mark); }
-.offer-fields > div::after { content: ""; position: absolute; top: -2px; left: calc(50% - 3px); width: 5px; height: 5px; border: 1px solid var(--fg); border-radius: 50%; background: var(--paper); }
-.offer-fields dt { font-size: 11px; color: var(--fg2); }
-.offer-fields dd { margin: 0; }
-.fly-figure { width: min(100%, 460px); }
-.trace-pair { display: flex; gap: 20px; align-items: start; width: min(100%, 290px); margin: 18px auto 0; }
-.trace-pair > div { flex: 1; min-width: 0; text-align: center; }
-.trace-pair span { display: block; margin-top: 5px; font-size: 11px; }
-:root[data-theme="dark"] .trace-pair img { filter: invert(1) hue-rotate(180deg); }
+.protocol-messages {
+  margin: 0 calc(var(--actor-width) / 2); padding: 0 0 14px;
+  border-inline: 1px dashed var(--mark); list-style: none;
+}
+.protocol-messages li {
+  position: relative; padding: 10px 6px 4px; border-bottom: 1px solid var(--fg);
+  text-align: center; font-size: 11px; line-height: 16px; text-wrap: balance;
+}
+.protocol-messages li::after {
+  content: ""; position: absolute; bottom: -4px; right: 1px;
+  width: 6px; height: 6px; border: solid var(--fg); border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.protocol-messages .reply::after { right: auto; left: 1px; transform: rotate(-135deg); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fly-figure { width: min(100%, 620px); }
+.fly-panels { display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1vw, 16px); }
+.fly-panels > div { display: grid; grid-template-rows: 1fr auto; align-items: center; text-align: center; }
+.fly-panels span { margin-top: 6px; font-size: 11px; line-height: 18px; }
+:root[data-theme="dark"] .fly-trace img { filter: invert(1) hue-rotate(180deg); }
+
 /* Both panels sample the same original raster. The selection covers exactly
    one quarter of the plot width and height, starting at 60% on both axes. */
 .matrix-figure { min-width: 0; width: min(calc(100% + 28px), 820px); }
