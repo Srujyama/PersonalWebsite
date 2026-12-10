@@ -77,7 +77,7 @@ try{
  const textBaseline=await p.$eval('.text-study-art',e=>e.textContent);
  assert.equal(textBaseline.split('\n').length,16);
  assert.ok(textBaseline.split('\n').every(line=>line.length===60));
- assert.equal(await p.$eval('.resume-link',e=>e.getAttribute('href')),'/Srujan_Yamali_Resume_October_2026.pdf');
+ assert.equal(await p.$eval('.resume-link',e=>e.getAttribute('href')),'/Srujan_Yamali_Resume_December_2026.pdf');
  for(const url of new Set(await p.$$eval('a[href^="/"]',es=>es.map(e=>e.getAttribute('href').split('#')[0]).filter(Boolean))))assert.equal((await fetch(base+url)).status,200,url);
  console.log('Checking atmospheric CSS response, actual reading state and native section navigation');
  await p.$eval('#about',e=>e.scrollIntoView({behavior:'instant'}));await waitForReading('about');await checkCurrent('about');

@@ -24,7 +24,7 @@ The user explicitly prefers the earlier .md-file identity: compact monospaced te
 
 ## Evidence on Hand
 
-The current index.html contains the source biography, six experience entries, research links, four featured projects (including one synthetic-data prototype), five additional public code links, and contact links. research/drosophila.html and research/redcarpet.html contain the full articles. public/work contains original figures and documents. The current résumé is public/Srujan_Yamali_Resume_October_2026.pdf. The visual reference was supplied by the user.
+The current index.html contains the source biography, six experience entries, research links, four featured projects (including one synthetic-data prototype), five additional public code links, and contact links. research/drosophila.html and research/redcarpet.html contain the full articles. public/work contains original figures and documents. The current résumé is public/Srujan_Yamali_Resume_December_2026.pdf. The visual reference was supplied by the user.
 
 ## Current content correction and curation
 
