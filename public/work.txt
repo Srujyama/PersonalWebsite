@@ -1,0 +1,12 @@
+Srujan Yamali · selected work
+
+Eyeball    An ad protocol for AI shopping agents. I built the second-price
+           auction and signed paid-click attribution.
+           https://www.srujanyamali.com/#eyeball
+
+FlyFlirt   Computer vision for tracking fruit-fly courtship in the Shao lab.
+           https://www.srujanyamali.com/research/drosophila
+
+Redcarpet  Mapping recombination in bacterial genomes at the Children’s
+           Hospital of Philadelphia.
+           https://www.srujanyamali.com/research/redcarpet

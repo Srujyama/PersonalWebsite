@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-default-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,14 +11,12 @@
     <meta name="theme-color" content="#0e0e0d" />
     <script>
       (function () {
-        var t = null;
-        try { t = localStorage.getItem("theme"); } catch (e) { t = null; }
-        if (t !== "light" && t !== "dark" && t !== "auto") t = document.documentElement.dataset.defaultTheme;
-        if (t !== "light" && t !== "dark") {
-          var h = new Date().getHours(); t = h >= 7 && h < 19 ? "light" : "dark";
-        }
-        document.documentElement.dataset.theme = t;
-        document.documentElement.style.colorScheme = t;
+        var mode;
+        try { mode = localStorage.getItem("theme"); } catch (e) {}
+        var theme = mode === "dark" || mode === "light" ? mode :
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
       })();
     </script>
     <script type="module" src="/src/theme.js"></script>
@@ -30,7 +28,7 @@
   </head>
   <body class="manuscript-page article-page">
     <main class="manuscript article-manuscript" id="top">
-      <header class="file-bar"><a class="file-name" href="/">research/redcarpet.md</a><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true" title="Follows your clock">auto</button><button type="button" data-theme-set="light" aria-pressed="false">light</button><button type="button" data-theme-set="dark" aria-pressed="false">dark</button></div></header>
+      <header class="file-bar"><a class="file-name" href="/">research/redcarpet.md</a><button class="theme-cycle" type="button" aria-label="Change color theme" hidden><span aria-hidden="true"></span></button></header>
       <p class="back"><a class="wiki" href="/">readme.md</a></p>
 
       <article class="markdown-document article-document">

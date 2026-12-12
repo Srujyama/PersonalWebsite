@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-default-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,17 +13,15 @@
     <meta name="theme-color" content="#f7f7f8" />
     <script>
       (function () {
-        document.documentElement.dataset.defaultTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        var t = null;
-        try { t = localStorage.getItem("theme"); } catch (e) { t = null; }
-        if (t !== "light" && t !== "dark" && t !== "auto") t = document.documentElement.dataset.defaultTheme;
-        if (t !== "light" && t !== "dark") {
-          var h = new Date().getHours(); t = h >= 7 && h < 19 ? "light" : "dark";
-        }
-        document.documentElement.dataset.theme = t;
-        document.documentElement.style.colorScheme = t;
+        var mode;
+        try { mode = localStorage.getItem("theme"); } catch (e) {}
+        var theme = mode === "dark" || mode === "light" ? mode :
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
       })();
     </script>
+    <script type="module" src="/src/work-command.js"></script>
     <script type="module" src="/src/theme.js"></script>
     <script type="module" src="/src/track.js"></script>
     <script type="module" src="/mockup/experience.js"></script>
@@ -96,14 +94,14 @@
     <main id="top">
       <div class="masthead">
         <header class="head">
-          <h1>SRUJAN YAMALI <span aria-hidden="true" class="cursor">█</span></h1>
+          <h1>SRUJAN YAMALI</h1>
           <p>PERSONAL WEBSITE</p>
           <p>2026</p>
         </header>
         <nav class="masthead-links" aria-label="Contact and résumé">
           <div>[ <a href="mailto:srujanyamali@berkeley.edu">EMAIL</a> / <a href="https://github.com/srujyama">GITHUB</a> ]</div>
           <div>[ <a href="https://linkedin.com/in/srujanyamali">LINKEDIN</a> ]</div>
-          <div>[ <a class="resume-link" href="/Srujan_Yamali_Resume_December_2026.pdf">RÉSUMÉ</a> ]</div>
+          <div>[ <a class="resume-link" href="/Srujan_Yamali_Resume_December_2026.pdf">RÉSUMÉ</a> ] <button class="theme-cycle" type="button" aria-label="Change color theme" hidden><span aria-hidden="true"></span></button></div>
         </nav>
       </div>
       <div class="manuscript">
@@ -124,10 +122,16 @@
           <p aria-hidden="true">~*~</p>
           <nav class="work-links" id="work" aria-label="Selected work">
             <p id="ventures">Selected work</p>
+            <div class="shell-line">
+              <span class="shell-user" aria-hidden="true">srujan ~ %</span>
+              <code id="work-command">curl -sL https://srujanyamali.com/work.txt</code><span class="shell-cursor" aria-hidden="true"></span>
+              <button class="copy-command" type="button" aria-label="Copy command" title="Copy command" hidden></button>
+              <span class="sr-only" role="status" id="copy-status"></span>
+            </div>
             <ul>
-              <li><a href="#eyeball">Eyeball’s ad protocol for shopping agents&nbsp;→</a></li>
-              <li><a href="#flyflirt">Tracking fruit-fly courtship with FlyFlirt →</a></li>
-              <li><a href="#redcarpet">Mapping recombination in bacterial genomes →</a></li>
+              <li><a href="#eyeball"><b>Eyeball</b><span>Ads for shopping agents</span><i aria-hidden="true">→</i></a></li>
+              <li><a href="#flyflirt"><b>FlyFlirt</b><span>Tracking fruit-fly courtship</span><i aria-hidden="true">→</i></a></li>
+              <li><a href="#redcarpet"><b>Redcarpet</b><span>Mapping bacterial recombination</span><i aria-hidden="true">→</i></a></li>
             </ul>
           </nav>
         </section>
@@ -224,11 +228,7 @@
           <p aria-hidden="true">–––</p>
           <p><a href="mailto:srujanyamali@berkeley.edu">srujanyamali@berkeley.edu</a></p>
           <nav aria-label="Page tools"><a href="?intro">Play Cal introduction</a> · <a href="#top">Back to top</a></nav>
-          <div class="theme" role="group" aria-label="Colour theme">
-            <button type="button" data-theme-set="auto">Auto</button> /
-            <button type="button" data-theme-set="light">Light</button> /
-            <button type="button" data-theme-set="dark">Dark</button>
-          </div>
+          <button class="theme-cycle" type="button" aria-label="Change color theme" hidden><span aria-hidden="true"></span></button>
         </footer>
       </div>
     </main>
