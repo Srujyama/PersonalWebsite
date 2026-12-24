@@ -1,8 +1,11 @@
+
 Srujan Yamali · selected work
 
-Eyeball    An ad protocol for AI shopping agents. I built the second-price
-           auction and signed paid-click attribution.
-           https://www.srujanyamali.com/#eyeball
+Weights    Post-training a 0.6B model over 30 rounds without it forgetting.
+           https://www.srujanyamali.com/#weights
+
+Test-time  A lab that compares ways to spend compute on better answers.
+           https://www.srujanyamali.com/#ttc
 
 FlyFlirt   Computer vision for tracking fruit-fly courtship in the Shao lab.
            https://www.srujanyamali.com/research/drosophila
@@ -10,3 +13,10 @@ FlyFlirt   Computer vision for tracking fruit-fly courtship in the Shao lab.
 Redcarpet  Mapping recombination in bacterial genomes at the Children’s
            Hospital of Philadelphia.
            https://www.srujanyamali.com/research/redcarpet
+
+Eyeball    An ad protocol for AI shopping agents. I built the second-price
+           auction and signed paid-click attribution.
+           https://www.srujanyamali.com/#eyeball
+
+tsaver     34 screensavers for a terminal, in one Perl script.
+           https://github.com/Srujyama/tsaver

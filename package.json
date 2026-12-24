@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check:design": "node scripts/check-design.mjs",
     "capture:design": "node scripts/capture-design.mjs",
-    "check:intro": "node scripts/check-intro.mjs"
+    "check:intro": "node scripts/check-intro.mjs",
+    "check:home": "node scripts/check-home.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.42.0",

@@ -1,4 +1,4 @@
-const line = document.querySelector(".shell-line");
+const line = document.querySelector(".work-links .shell-line");
 const copy = line.querySelector(".copy-command");
 const status = line.querySelector('[role="status"]');
 if (navigator.clipboard?.writeText) {
